@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fun Demo</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto}
+    body{min-height:100vh;overflow:hidden;color:#111;background:#0f172a}
+    .bg{position:fixed; inset:0; z-index:-1; background: radial-gradient(circle at 20% 20%, #fde68a 0 20%, transparent 21%), radial-gradient(circle at 80% 30%, #fca5a5 0 18%, transparent 19%), linear-gradient(180deg, #93c5fd, #1e293b); animation:bgMove 12s linear infinite alternate;}
+    @keyframes bgMove{to{filter:hue-rotate(20deg);}}
+    .svg-wrap{position:absolute; left:50%; bottom:8%; transform:translateX(-50%); width:min(520px,90vw); animation:float 4s ease-in-out infinite;}
+    @keyframes float{50%{transform:translateX(-50%) translateY(-8px)}}
+    .sheet{position:fixed; left:0; right:0; bottom:-100%; background:#ffffff; border-radius:22px 22px 0 0; padding:22px; box-shadow:0 -20px 40px rgba(0,0,0,.25); transition:bottom .5s ease;}
+    .sheet.show{bottom:0}
+    h2{text-align:center;margin-bottom:10px}
+    p{text-align:center;margin-bottom:16px}
+    .row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+    button{padding:10px 16px; border-radius:12px; border:0; cursor:pointer; background:#2563eb; color:#fff; font-weight:600}
+    .secondary{background:#e5e7eb; color:#111}
+    .danger{background:#ef4444}
+    .hidden{display:none}
+    .field{margin:10px 0}
+    input{width:100%; padding:12px; border-radius:12px; border:1px solid #cbd5f5}
+    .corner{position:fixed; right:12px; bottom:12px; color:#e5e7eb; font-size:12px}
+    .emoji{font-size:50px; text-align:center; margin-top:20px; animation:scaleHeart 1s ease-in-out infinite alternate; display:none;}
+    @keyframes scaleHeart{from{transform:scale(1)} to{transform:scale(2)}}
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="svg-wrap">
+    <svg viewBox="0 0 520 220" width="100%">
+      <g fill="none" stroke="none">
+        <circle cx="180" cy="120" r="40" fill="#fde68a"/>
+        <circle cx="340" cy="120" r="40" fill="#fde68a"/>
+        <polygon points="150,70 165,45 180,70 195,45 210,70" fill="#facc15"/>
+        <polygon points="310,70 325,45 340,70 355,45 370,70" fill="#facc15"/>
+        <rect x="220" y="140" width="80" height="10" rx="5" fill="#fca5a5"/>
+        <rect x="150" y="160" width="60" height="40" rx="10" fill="#93c5fd"/>
+        <rect x="310" y="160" width="60" height="40" rx="10" fill="#fca5a5"/>
+      </g>
+    </svg>
+  </div>
+
+  <div id="step1" class="sheet">
+    <h2>HELLO PRINCE OR PRINCESS 👑</h2>
+    <p>Welcome to a fun little demo</p>
+    <div class="row"><button onclick="next1()">Next</button></div>
+  </div>
+
+  <div id="step2" class="sheet hidden">
+    <p><strong>This is for FUN purpose only</strong> — don’t be panic… let’s enjoy 😊</p>
+    <div class="row">
+      <button onclick="allow()">Allow</button>
+      <button class="danger" onclick="deny()">Denny</button>
+    </div>
+  </div>
+
+  <div id="step3" class="sheet hidden">
+    <h2>Just for fun 💖</h2>
+    <div class="field">
+      <label>1st Give your mobile number darling…</label>
+      <input id="mobile" inputmode="numeric" placeholder="Only numbers" />
+    </div>
+    <div class="row"><button onclick="showHeart()">Submit</button></div>
+    <div id="heart" class="emoji">❤️</div>
+  </div>
+
+  <div id="step4" class="sheet hidden">
+    <h2>Almost there 😊</h2>
+    <div class="field">
+      <label>2nd Give your Instagram id…</label>
+      <input id="insta" placeholder="your_id" />
+    </div>
+    <div class="row"><button onclick="submitForm()">Submit</button></div>
+  </div>
+
+  <div class="corner">“By RAJESH (AI USER)”</div>
+
+  <script>
+    const s1=document.getElementById('step1');
+    const s2=document.getElementById('step2');
+    const s3=document.getElementById('step3');
+    const s4=document.getElementById('step4');
+    const heart=document.getElementById('heart');
+
+    setTimeout(()=>s1.classList.add('show'),600);
+
+    function next1(){ s1.classList.remove('show'); setTimeout(()=>{s1.classList.add('hidden'); s2.classList.remove('hidden'); s2.classList.add('show');},400)}
+    function allow(){ s2.classList.remove('show'); setTimeout(()=>{s2.classList.add('hidden'); s3.classList.remove('hidden'); s3.classList.add('show');},400)}
+    function deny(){ alert('No worries! Have a lovely day 🌸'); }
+
+    document.getElementById('mobile').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^0-9]/g,'');});
+
+    function showHeart(){
+      const m=document.getElementById('mobile').value;
+      if(!m){alert('Please enter numbers only for mobile');return}
+      heart.style.display='block';
+      setTimeout(()=>{
+        s3.classList.remove('show');
+        setTimeout(()=>{s3.classList.add('hidden'); s4.classList.remove('hidden'); s4.classList.add('show');},400);
+      },1200);
+    }
+
+    function submitForm(){
+      const i=document.getElementById('insta').value.trim();
+      if(!i){alert('Please enter Instagram id');return}
+      alert('Thanks! This was just for fun 😄');
+    }
+  </script>
+</body>
+</html>
